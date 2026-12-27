@@ -1,0 +1,6 @@
+/* Repair page */
+.repair-hero{background:linear-gradient(135deg,var(--navy),#16466f);position:relative}
+.repair-form-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+.repair-form{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-md);border:1px solid var(--border)}
+.repair-form-intro h2{margin-bottom:12px}
+@media(max-width:991px){.repair-form-wrap{grid-template-columns:1fr}}

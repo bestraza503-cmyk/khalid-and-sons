@@ -1,0 +1,15 @@
+/* Services page */
+.service-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;
+  padding:44px 0;border-bottom:1px solid var(--border);
+}
+.service-row:last-child{border-bottom:none}
+.service-row--reverse img{order:2}
+.service-row img{border-radius:var(--radius);box-shadow:var(--shadow-md);width:100%;aspect-ratio:4/3;object-fit:cover}
+.service-row h2{margin-bottom:12px}
+.service-row p{margin-bottom:20px}
+
+@media(max-width:991px){
+  .service-row,.service-row--reverse{grid-template-columns:1fr;gap:24px}
+  .service-row--reverse img{order:0}
+}

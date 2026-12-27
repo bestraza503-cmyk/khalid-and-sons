@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Solar Panels, Inverters & Batteries | Khalid and Sons</title>
+  <meta name="description" content="Browse solar panels, solar inverters, batteries, accessories and other solar equipment at Khalid and Sons. Search, filter and buy via WhatsApp." />
+  <link rel="canonical" href="https://www.khalidandsons.com/shop.html" />
+  <meta property="og:title" content="Shop Solar Products — Khalid and Sons" />
+  <meta property="og:description" content="Solar panels, inverters, batteries and accessories." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
+  <div class="announce" aria-hidden="true">
+    <div class="announce__track" id="announceTrack"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__logo" href="index.html" aria-label="Khalid and Sons home">
+        <img src="images/logo.png" alt="Khalid and Sons logo" width="140" height="48" />
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="repair.html">Repair Services</a>
+        <a href="contact.html">Contact Us</a>
+        <a class="btn btn-wa btn-sm nav__wa-mobile" href="#" data-wa="Assalam-o-Alaikum! I would like to know more about Khalid and Sons solar products and services.">WhatsApp Us</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn-wa btn-sm nav__wa-desktop" href="#" data-wa="Assalam-o-Alaikum! I would like to know more about Khalid and Sons solar products and services.">WhatsApp</a>
+        <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Our Products</h1>
+        <p>Solar panels, inverters, batteries and accessories. Prices are editable placeholders — contact us for a current quote.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Controls -->
+        <div class="shop-controls">
+          <div class="shop-search">
+            <input type="search" id="searchInput" class="form-control" placeholder="Search products..." aria-label="Search products" />
+          </div>
+          <select id="categoryFilter" class="form-control" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="Solar Panels">Solar Panels</option>
+            <option value="Solar Inverters">Solar Inverters</option>
+            <option value="Batteries">Batteries</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Other Solar Equipment">Other Solar Equipment</option>
+          </select>
+          <select id="sortSelect" class="form-control" aria-label="Sort products">
+            <option value="default">Sort: Default</option>
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="price-asc">Price (Low → High)</option>
+            <option value="price-desc">Price (High → Low)</option>
+          </select>
+        </div>
+
+        <p class="shop-count" id="resultCount"></p>
+        <div class="grid grid-4" id="productGrid"></div>
+        <p class="shop-empty" id="emptyState" hidden>No products match your search.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="images/logo.png" alt="Khalid and Sons logo" width="120" height="52" loading="lazy" />
+          <p>Khalid and Sons — solar systems, inverters, batteries, installation and repair services.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="repair.html">Repair Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="shop.html?cat=Solar Panels">Solar Panels</a></li>
+            <li><a href="shop.html?cat=Solar Inverters">Solar Inverters</a></li>
+            <li><a href="shop.html?cat=Batteries">Batteries</a></li>
+            <li><a href="shop.html?cat=Accessories">Accessories</a></li>
+            <li><a href="shop.html?cat=Other Solar Equipment">Other Solar Equipment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#" data-wa="Assalam-o-Alaikum! I have a question about your products.">WhatsApp: 0302 8770999</a></li>
+            <li><a href="tel:+923028770999">Call: +92 302 8770999</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2025</span> Khalid and Sons. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> · <a href="#">Terms &amp; Conditions</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <script src="js/main.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</body>
+</html>

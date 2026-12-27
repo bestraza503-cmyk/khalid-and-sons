@@ -1,0 +1,11 @@
+/* About page */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-grid img{border-radius:var(--radius);box-shadow:var(--shadow-md);width:100%}
+.about-grid h2{margin-bottom:16px}
+.about-grid p{margin-bottom:14px}
+.info-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm)}
+.info-card h3{color:var(--primary-dark);margin-bottom:10px}
+.about-cta{text-align:center}
+.about-cta h2{margin-bottom:12px}
+.about-cta p{margin-bottom:24px}
+@media(max-width:991px){.about-grid{grid-template-columns:1fr}}

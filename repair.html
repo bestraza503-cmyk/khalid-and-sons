@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repair Services — Inverter & Solar Repair | Khalid and Sons</title>
+  <meta name="description" content="Inverter repair, solar system troubleshooting, battery problem diagnosis, technical inspection and maintenance services from Khalid and Sons." />
+  <link rel="canonical" href="https://www.khalidandsons.com/repair.html" />
+  <meta property="og:title" content="Repair Services — Khalid and Sons" />
+  <meta property="og:description" content="Inverter repair, solar troubleshooting and maintenance." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/repair.css" />
+</head>
+<body>
+  <div class="announce" aria-hidden="true">
+    <div class="announce__track" id="announceTrack"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__logo" href="index.html" aria-label="Khalid and Sons home">
+        <img src="images/logo.png" alt="Khalid and Sons logo" width="140" height="48" />
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="repair.html">Repair Services</a>
+        <a href="contact.html">Contact Us</a>
+        <a class="btn btn-wa btn-sm nav__wa-mobile" href="#" data-wa="Assalam-o-Alaikum! I would like to know more about Khalid and Sons solar products and services.">WhatsApp Us</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn-wa btn-sm nav__wa-desktop" href="#" data-wa="Assalam-o-Alaikum! I would like to know more about Khalid and Sons solar products and services.">WhatsApp</a>
+        <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero repair-hero">
+      <div class="container">
+        <h1>Repair Services</h1>
+        <p>Inverter repair, solar system troubleshooting and maintenance — done properly.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <div class="card__body">
+              <h3 class="card__title">Inverter Repair</h3>
+              <p class="card__desc">Diagnosis and repair of faulty solar inverters — including display issues, charging faults and output problems.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__body">
+              <h3 class="card__title">Solar System Troubleshooting</h3>
+              <p class="card__desc">Find out why your solar system isn't performing as expected — we inspect panels, wiring, controllers and inverters.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__body">
+              <h3 class="card__title">Battery Problems</h3>
+              <p class="card__desc">Battery not holding charge or performing poorly? We diagnose battery and charging issues and recommend the right fix.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__body">
+              <h3 class="card__title">Technical Inspection</h3>
+              <p class="card__desc">On-site technical inspection of your solar setup — with a clear explanation of any issues and recommended solutions.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__body">
+              <h3 class="card__title">Maintenance Services</h3>
+              <p class="card__desc">Routine maintenance visits to keep your solar system clean, safe and running efficiently.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__body">
+              <h3 class="card__title">Support & Guidance</h3>
+              <p class="card__desc">Not sure what's wrong? Send us a message and describe the issue — we'll guide you on the next step.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light">
+      <div class="container repair-form-wrap">
+        <div class="repair-form-intro reveal">
+          <span class="badge">Repair Inquiry</span>
+          <h2>Send Us Your Repair Details</h2>
+          <p>Fill in the form below and send it to us on WhatsApp. We'll review your details and get back to you.</p>
+        </div>
+        <form class="repair-form reveal" id="repairForm" novalidate>
+          <div class="form-group">
+            <label for="rName">Customer Name</label>
+            <input type="text" id="rName" class="form-control" required />
+            <small class="form-error" data-error-for="rName">Please enter your name.</small>
+          </div>
+          <div class="form-group">
+            <label for="rPhone">Phone Number</label>
+            <input type="tel" id="rPhone" class="form-control" required />
+            <small class="form-error" data-error-for="rPhone">Please enter a valid phone number.</small>
+          </div>
+          <div class="form-group">
+            <label for="rType">Product Type</label>
+            <select id="rType" class="form-control" required>
+              <option value="">Select product type</option>
+              <option>Solar Inverter</option>
+              <option>Solar Panel</option>
+              <option>Battery</option>
+              <option>Charge Controller</option>
+              <option>Other Solar Equipment</option>
+            </select>
+            <small class="form-error" data-error-for="rType">Please select a product type.</small>
+          </div>
+          <div class="form-group">
+            <label for="rDesc">Problem Description</label>
+            <textarea id="rDesc" class="form-control" required placeholder="Describe the issue you are facing..."></textarea>
+            <small class="form-error" data-error-for="rDesc">Please describe the problem.</small>
+          </div>
+          <button type="submit" class="btn btn-wa">Send Inquiry on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="images/logo.png" alt="Khalid and Sons logo" width="120" height="52" loading="lazy" />
+          <p>Khalid and Sons — solar systems, inverters, batteries, installation and repair services.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="repair.html">Repair Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="shop.html?cat=Solar Panels">Solar Panels</a></li>
+            <li><a href="shop.html?cat=Solar Inverters">Solar Inverters</a></li>
+            <li><a href="shop.html?cat=Batteries">Batteries</a></li>
+            <li><a href="shop.html?cat=Accessories">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#" data-wa="Assalam-o-Alaikum! I need repair help.">WhatsApp: 0302 8770999</a></li>
+            <li><a href="tel:+923028770999">Call: +92 302 8770999</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2025</span> Khalid and Sons. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> · <a href="#">Terms &amp; Conditions</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</body>
+</html>

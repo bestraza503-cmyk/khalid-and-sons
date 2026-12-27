@@ -1,0 +1,127 @@
+/* =========================================================
+   Khalid and Sons — Global JavaScript
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- Announcement bar ---------- */
+  const ANNOUNCEMENTS = [
+    'Buy 2 Products & Get Free Shipping!',
+    'Professional Solar Installation Services.',
+    'Quality Solar Inverters at Competitive Prices.',
+    'Contact Us for Solar System Installation.',
+    'Reliable Inverter Repair Services.'
+  ];
+
+  function buildAnnouncements() {
+    const track = document.getElementById('announceTrack');
+    if (!track) return;
+    // Duplicate content so the marquee loops seamlessly
+    const items = ANNOUNCEMENTS.map(m => `<span>${m}</span>`).join('');
+    track.innerHTML = items + items;
+  }
+
+  /* ---------- Mobile nav ---------- */
+  function initNav() {
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    if (!toggle || !links) return;
+
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    // Close on link click
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  /* ---------- Sticky header shadow ---------- */
+  function initHeaderScroll() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---------- Active nav link ---------- */
+  function initActiveLink() {
+    const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    document.querySelectorAll('.nav__links a').forEach(a => {
+      const href = a.getAttribute('href');
+      if (!href) return;
+      const file = href.split('/').pop().toLowerCase();
+      if (file === page || (page === '' && file === 'index.html')) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  function initReveal() {
+    const els = document.querySelectorAll('.reveal');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => io.observe(el));
+  }
+
+  /* ---------- Back to top ---------- */
+  function initToTop() {
+    const btn = document.getElementById('toTop');
+    if (!btn) return;
+    const onScroll = () => btn.classList.toggle('show', window.scrollY > 400);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  /* ---------- Year in footer ---------- */
+  function initYear() {
+    document.querySelectorAll('[data-year]').forEach(el => {
+      el.textContent = new Date().getFullYear();
+    });
+  }
+
+  /* ---------- WhatsApp helper (exposed globally) ---------- */
+  window.KS = window.KS || {};
+  window.KS.WA_NUMBER = '923028770999';
+  window.KS.waLink = function (message) {
+    return `https://wa.me/${window.KS.WA_NUMBER}?text=${encodeURIComponent(message)}`;
+  };
+  window.KS.openWA = function (message) {
+    window.open(window.KS.waLink(message), '_blank', 'noopener');
+  };
+
+  /* ---------- Init on DOM ready ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    buildAnnouncements();
+    initNav();
+    initHeaderScroll();
+    initActiveLink();
+    initReveal();
+    initToTop();
+    initYear();
+  });
+})();
