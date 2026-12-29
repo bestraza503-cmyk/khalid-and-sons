@@ -27,20 +27,36 @@
     const links = document.getElementById('navLinks');
     if (!toggle || !links) return;
 
-    toggle.addEventListener('click', () => {
+    function closeMenu() {
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       const open = links.classList.toggle('open');
       toggle.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open);
       document.body.style.overflow = open ? 'hidden' : '';
     });
 
+    // Close menu when any link inside is clicked
     links.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => {
-        links.classList.remove('open');
-        toggle.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        // Don't prevent default — allow navigation
+        setTimeout(closeMenu, 100);
       });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!links.classList.contains('open')) return;
+      if (!links.contains(e.target) && !toggle.contains(e.target)) {
+        closeMenu();
+      }
     });
   }
 
@@ -59,7 +75,7 @@
     document.querySelectorAll('.nav__links a').forEach(a => {
       const href = a.getAttribute('href');
       if (!href) return;
-      const file = href.split('/').pop().toLowerCase();
+      const file = href.split('/').pop().split('?')[0].toLowerCase();
       if (file === page || (page === '' && file === 'index.html')) {
         a.classList.add('active');
         a.setAttribute('aria-current', 'page');
@@ -113,7 +129,7 @@
     window.open(window.KS.waLink(message), '_blank', 'noopener');
   };
 
-  /* ---------- Global [data-wa] handler (ONLY HERE) ---------- */
+  /* ---------- Global [data-wa] handler ---------- */
   function initWhatsAppLinks() {
     document.addEventListener('click', function (e) {
       const wa = e.target.closest('[data-wa]');
@@ -121,7 +137,6 @@
       e.preventDefault();
       e.stopPropagation();
       const message = wa.getAttribute('data-wa') || 'Assalam-o-Alaikum! I need help from Khalid and Sons.';
-      // Build direct wa.me link and open it
       const url = `https://wa.me/${window.KS.WA_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, '_blank', 'noopener');
     });

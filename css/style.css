@@ -110,23 +110,40 @@ p{color:var(--text-muted)}
 .nav__toggle.open span::before{transform:rotate(45deg);top:0}
 .nav__toggle.open span::after{transform:rotate(-45deg);top:0}
 
-/* WhatsApp buttons in navbar:
-   desktop button hidden on mobile, mobile button hidden on desktop
-   → guarantees exactly ONE visible WhatsApp button per screen size */
+/* WhatsApp buttons in navbar */
 .nav__wa-mobile{display:none}
 
 @media(max-width:991px){
   .nav__toggle{display:flex}
   .nav__links{
-    position:fixed;top:114px;left:0;right:0;bottom:0;background:#fff;
-    flex-direction:column;align-items:stretch;gap:0;padding:24px;
-    transform:translateX(100%);transition:transform .35s var(--ease);
-    overflow-y:auto;box-shadow:var(--shadow-lg);
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:#fff;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:24px;
+    padding-top:110px;
+    transform:translateX(100%);
+    transition:transform .35s var(--ease);
+    overflow-y:auto;
+    box-shadow:var(--shadow-lg);
+    z-index:9999;
   }
   .nav__links.open{transform:translateX(0)}
-  .nav__links a{padding:16px;font-size:1.05rem;border-bottom:1px solid var(--border)}
+  .nav__links a{
+    padding:16px;
+    font-size:1.05rem;
+    border-bottom:1px solid var(--border);
+    display:block;
+    width:100%;
+  }
+  .nav__links a.active::after{display:none}
   .nav__wa-desktop{display:none}
-  .nav__wa-mobile{display:inline-flex;margin-top:20px}
+  .nav__wa-mobile{display:inline-flex;margin-top:20px;border-bottom:none}
 }
 
 /* Reveal animation */
