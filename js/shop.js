@@ -7,23 +7,24 @@
      Prices are editable placeholders ('Price on request' or number)
      ========================================================= */
   const PRODUCTS = [
-    { id:'p1',  name:'Solar Panel',              category:'Solar Panels',           price:'Price on request', desc:'Editable placeholder — add panel capacity and brand.',       image:'images/product-1.jpg'  },
-    { id:'p2',  name:'Solar Panel (High Efficiency)', category:'Solar Panels',      price:'Price on request', desc:'Editable placeholder — add efficiency and wattage.',         image:'images/product-2.jpg'  },
-    { id:'p3',  name:'Solar Panel (Compact)',    category:'Solar Panels',           price:'Price on request', desc:'Editable placeholder — add compact panel details.',          image:'images/product-3.jpg'  },
-    { id:'p4',  name:'Solar Inverter',           category:'Solar Inverters',        price:'Price on request', desc:'Editable placeholder — add inverter capacity and type.',     image:'images/product-4.jpg'  },
-    { id:'p5',  name:'Solar Inverter (Hybrid)',  category:'Solar Inverters',        price:'Price on request', desc:'Editable placeholder — add hybrid inverter details.',        image:'images/product-5.jpg'  },
-    { id:'p6',  name:'Solar Inverter (Off-Grid)',category:'Solar Inverters',        price:'Price on request', desc:'Editable placeholder — add off-grid inverter details.',      image:'images/product-6.jpg'  },
-    { id:'p7',  name:'Battery',                  category:'Batteries',              price:'Price on request', desc:'Editable placeholder — add battery type and capacity.',      image:'images/product-7.jpg'  },
-    { id:'p8',  name:'Battery (Deep Cycle)',     category:'Batteries',              price:'Price on request', desc:'Editable placeholder — add deep cycle battery details.',     image:'images/product-8.jpg'  },
-    { id:'p9',  name:'Battery (Tubular)',        category:'Batteries',              price:'Price on request', desc:'Editable placeholder — add tubular battery details.',        image:'images/product-9.jpg'  },
-    { id:'p10', name:'Solar Charge Controller',  category:'Accessories',            price:'Price on request', desc:'Editable placeholder — add controller amperage details.',    image:'images/product-10.jpg' },
-    { id:'p11', name:'Mounting Structure',       category:'Accessories',            price:'Price on request', desc:'Editable placeholder — add mounting structure details.',     image:'images/product-11.jpg' },
-    { id:'p12', name:'DC / AC Cables',           category:'Accessories',            price:'Price on request', desc:'Editable placeholder — add cable gauge and length.',         image:'images/product-12.jpg' },
-    { id:'p13', name:'Solar Connectors',         category:'Accessories',            price:'Price on request', desc:'Editable placeholder — add connector type details.',         image:'images/product-13.jpg' },
-    { id:'p14', name:'Solar Street Light',       category:'Other Solar Equipment',  price:'Price on request', desc:'Editable placeholder — add wattage and battery details.',    image:'images/product-14.jpg' },
-    { id:'p15', name:'Solar Water Pump Kit',     category:'Other Solar Equipment',  price:'Price on request', desc:'Editable placeholder — add pump kit details.',               image:'images/product-15.jpg' },
-    { id:'p16', name:'Solar Home System',        category:'Other Solar Equipment',  price:'Price on request', desc:'Editable placeholder — add home system details.',            image:'images/product-16.jpg' },
-    { id:'p17', name:'Solar Distribution Box',   category:'Other Solar Equipment',  price:'Price on request', desc:'Editable placeholder — add distribution box details.',       image:'images/product-17.jpg' }
+    { id:'p1',  name:'Solar Panel',              category:'Solar Panels',           price:'Price on request', desc:'Editable placeholder — add panel capacity and brand.',       image:'images/img1.jpeg'  },
+    { id:'p2',  name:'Solar Panel (High Efficiency)', category:'Solar Panels',      price:'Price on request', desc:'Editable placeholder — add efficiency and wattage.',         image:'images/img2.jpeg'  },
+    { id:'p3',  name:'Solar Panel (Compact)',    category:'Solar Panels',           price:'Price on request', desc:'Editable placeholder — add compact panel details.',          image:'images/img3.jpeg'  },
+    { id:'p4',  name:'Solar Inverter',           category:'Solar Inverters',        price:'Price on request', desc:'Editable placeholder — add inverter capacity and type.',     image:'images/img4.jpeg'  },
+    { id:'p5',  name:'Solar Inverter (Hybrid)',  category:'Solar Inverters',        price:'Price on request', desc:'Editable placeholder — add hybrid inverter details.',        image:'images/img5.jpeg'  },
+    { id:'p6',  name:'Solar Inverter (Off-Grid)',category:'Solar Inverters',        price:'Price on request', desc:'Editable placeholder — add off-grid inverter details.',      image:'images/img6.jpeg'  },
+    { id:'p7',  name:'Battery',                  category:'Batteries',              price:'Price on request', desc:'Editable placeholder — add battery type and capacity.',      image:'images/img7.jpeg'  },
+    { id:'p8',  name:'Battery (Deep Cycle)',     category:'Batteries',              price:'Price on request', desc:'Editable placeholder — add deep cycle battery details.',     image:'images/img8.jpeg'  },
+    { id:'p9',  name:'Battery (Tubular)',        category:'Batteries',              price:'Price on request', desc:'Editable placeholder — add tubular battery details.',        image:'images/img9.jpeg'  },
+    { id:'p10', name:'Solar Charge Controller',  category:'Accessories',            price:'Price on request', desc:'Editable placeholder — add controller amperage details.',    image:'images/img10.jpeg' },
+    { id:'p11', name:'Mounting Structure',       category:'Accessories',            price:'Price on request', desc:'Editable placeholder — add mounting structure details.',     image:'images/img11.jpeg' },
+    { id:'p12', name:'DC / AC Cables',           category:'Accessories',            price:'Price on request', desc:'Editable placeholder — add cable gauge and length.',         image:'images/img12.jpeg' },
+    { id:'p13', name:'Solar Connectors',         category:'Accessories',            price:'Price on request', desc:'Editable placeholder — add connector type details.',         image:'images/img13.jpeg' },
+    { id:'p14', name:'Solar Street Light',       category:'Other Solar Equipment',  price:'Price on request', desc:'Editable placeholder — add wattage and battery details.',    image:'images/img14.jpeg' },
+    { id:'p15', name:'Solar Water Pump',        category:'Other Solar Equipment',  price:'Price on request', desc:'Editable placeholder — add pump capacity and type.',          image:'images/img15.jpeg' },
+    { id:'p16', name:'Solar Water Heater',       category:'Other Solar Equipment',  price:'Price on request', desc:'Editable placeholder — add heater capacity and type.',        image:'images/img16.jpeg' },
+    { id:'p17', name:'Solar Lantern',            category:'Other Solar Equipment',  price:'Price on request', desc:'Editable placeholder — add lantern wattage and battery.',     image:'images/img17.jpeg' },
+    { id:'p18', name:'Solar Fan',                category:'Other Solar Equipment',  price:'Price on request', desc:'Editable placeholder — add fan wattage and type.',            image:'images/img18.jpeg' }
   ];
 
   const state = { query:'', category:'all', sort:'default' };

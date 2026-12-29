@@ -14,7 +14,7 @@ Pure HTML, CSS, and Vanilla JavaScript multi-page business website.
 ## Editing products
 All products live in the `PRODUCTS` array at the top of `js/shop.js`.
 Update `name`, `desc`, `price`, `category`, `image`, and `id`. Buy Now buttons
-auto-generate WhatsApp messages to **923028770999**.
+auto-generate WhatsApp messages to **923083552505**.
 
 ## Editing announcements
 Announcement messages live in `js/main.js` → `ANNOUNCEMENTS` array.

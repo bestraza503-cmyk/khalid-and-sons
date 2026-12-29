@@ -1,125 +1,126 @@
-/* =========================================================
-   Khalid and Sons — Global JavaScript (Updated)
-   ========================================================= */
+/* Contact + Repair form logic with Web3Forms integration */
 (function () {
   'use strict';
 
-  /* ---------- Announcement bar ---------- */
-  const ANNOUNCEMENTS = [
-    'Buy 2 Products & Get Free Shipping!',
-    'Professional Solar Installation Services.',
-    'Quality Solar Inverters at Competitive Prices.',
-    'Contact Us for Solar System Installation.',
-    'Reliable Inverter Repair Services.'
-  ];
-
-  function buildAnnouncements() {
-    const track = document.getElementById('announceTrack');
-    if (!track) return;
-    const items = ANNOUNCEMENTS.map(m => `<span>${m}</span>`).join('');
-    track.innerHTML = items + items;
+  function showError(input, show) {
+    const err = document.querySelector(`[data-error-for="${input.id}"]`);
+    if (err) err.classList.toggle('show', show);
+    input.classList.toggle('error', show);
   }
 
-  /* ---------- Mobile nav ---------- */
-  function initNav() {
-    const toggle = document.getElementById('navToggle');
-    const links = document.getElementById('navLinks');
-    if (!toggle || !links) return;
+  function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isValidPhone(v) { return /^[+\d][\d\s\-()]{6,}$/.test(v); }
 
-    toggle.addEventListener('click', () => {
-      const open = links.classList.toggle('open');
-      toggle.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', open);
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
+  /* ---------- Contact form (Web3Forms) ---------- */
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    const submitBtn = document.getElementById('contactSubmitBtn');
+    const statusEl = document.getElementById('contactFormStatus');
+    let isSubmitting = false;
 
-    links.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        links.classList.remove('open');
-        toggle.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      const name = document.getElementById('cName');
+      const email = document.getElementById('cEmail');
+      const phone = document.getElementById('cPhone');
+      const subject = document.getElementById('cSubject');
+      const message = document.getElementById('cMessage');
+
+      const checks = [
+        [name, name.value.trim().length > 1],
+        [email, isValidEmail(email.value.trim())],
+        [phone, isValidPhone(phone.value.trim())],
+        [subject, subject.value.trim().length > 1],
+        [message, message.value.trim().length > 1]
+      ];
+
+      let valid = true;
+      checks.forEach(([input, ok]) => {
+        showError(input, !ok);
+        if (!ok) valid = false;
       });
-    });
-  }
+      if (!valid) return;
 
-  /* ---------- Sticky header shadow ---------- */
-  function initHeaderScroll() {
-    const header = document.querySelector('.site-header');
-    if (!header) return;
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusEl.textContent = 'Please wait...';
+      statusEl.className = 'form-status';
 
-  /* ---------- Active nav link ---------- */
-  function initActiveLink() {
-    const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    document.querySelectorAll('.nav__links a').forEach(a => {
-      const href = a.getAttribute('href');
-      if (!href) return;
-      const file = href.split('/').pop().toLowerCase();
-      if (file === page || (page === '' && file === 'index.html')) {
-        a.classList.add('active');
-        a.setAttribute('aria-current', 'page');
+      try {
+        const formData = new FormData(contactForm);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: json
+        });
+
+        const result = await response.json();
+
+        if (response.status === 200 && result.success) {
+          statusEl.textContent = '✅ Thank you! Your message has been sent successfully. We will get back to you soon.';
+          statusEl.className = 'form-status success';
+          contactForm.reset();
+        } else {
+          statusEl.textContent = '❌ ' + (result.message || 'Something went wrong. Please try again.');
+          statusEl.className = 'form-status error';
+        }
+      } catch (error) {
+        console.error(error);
+        statusEl.textContent = '❌ Something went wrong. Please try again or contact us on WhatsApp.';
+        statusEl.className = 'form-status error';
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
       }
     });
   }
 
-  /* ---------- Scroll reveal ---------- */
-  function initReveal() {
-    const els = document.querySelectorAll('.reveal');
-    if (!els.length) return;
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(el => el.classList.add('visible'));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          io.unobserve(e.target);
-        }
+  /* ---------- Repair form ---------- */
+  const repairForm = document.getElementById('repairForm');
+  if (repairForm) {
+    repairForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rName');
+      const phone = document.getElementById('rPhone');
+      const type = document.getElementById('rType');
+      const desc = document.getElementById('rDesc');
+
+      const checks = [
+        [name, name.value.trim().length > 1],
+        [phone, isValidPhone(phone.value.trim())],
+        [type, type.value !== ''],
+        [desc, desc.value.trim().length > 1]
+      ];
+
+      let valid = true;
+      checks.forEach(([input, ok]) => {
+        showError(input, !ok);
+        if (!ok) valid = false;
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    els.forEach(el => io.observe(el));
-  }
+      if (!valid) return;
 
-  /* ---------- Back to top ---------- */
-  function initToTop() {
-    const btn = document.getElementById('toTop');
-    if (!btn) return;
-    const onScroll = () => btn.classList.toggle('show', window.scrollY > 400);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
+      const text =
+        `Assalam-o-Alaikum! Repair inquiry from Khalid and Sons website.\n\n` +
+        `Name: ${name.value.trim()}\n` +
+        `Phone: ${phone.value.trim()}\n` +
+        `Product Type: ${type.value}\n` +
+        `Problem Description: ${desc.value.trim()}`;
 
-  /* ---------- Year in footer ---------- */
-  function initYear() {
-    document.querySelectorAll('[data-year]').forEach(el => {
-      el.textContent = new Date().getFullYear();
+      window.KS.openWA(text);
+      repairForm.reset();
     });
   }
 
-  /* ---------- WhatsApp helper ---------- */
-  window.KS = window.KS || {};
-  window.KS.WA_NUMBER = '923028770999';  // Official WhatsApp: 03028770999
-  window.KS.waLink = function (message) {
-    return `https://wa.me/${window.KS.WA_NUMBER}?text=${encodeURIComponent(message)}`;
-  };
-  window.KS.openWA = function (message) {
-    window.open(window.KS.waLink(message), '_blank', 'noopener');
-  };
+  /* NOTE: [data-wa] click handler is now ONLY in main.js to avoid conflicts. */
 
-  /* ---------- Init ---------- */
-  document.addEventListener('DOMContentLoaded', () => {
-    buildAnnouncements();
-    initNav();
-    initHeaderScroll();
-    initActiveLink();
-    initReveal();
-    initToTop();
-    initYear();
-  });
 })();

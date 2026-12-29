@@ -1,5 +1,6 @@
 /* =========================================================
-   Khalid and Sons — Global JavaScript
+   Khalid and Sons — Global JavaScript (Bulletproof)
+   WhatsApp Number: 0308-3552505
    ========================================================= */
 (function () {
   'use strict';
@@ -16,7 +17,6 @@
   function buildAnnouncements() {
     const track = document.getElementById('announceTrack');
     if (!track) return;
-    // Duplicate content so the marquee loops seamlessly
     const items = ANNOUNCEMENTS.map(m => `<span>${m}</span>`).join('');
     track.innerHTML = items + items;
   }
@@ -34,7 +34,6 @@
       document.body.style.overflow = open ? 'hidden' : '';
     });
 
-    // Close on link click
     links.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => {
         links.classList.remove('open');
@@ -104,9 +103,9 @@
     });
   }
 
-  /* ---------- WhatsApp helper (exposed globally) ---------- */
+  /* ---------- WhatsApp helper ---------- */
   window.KS = window.KS || {};
-  window.KS.WA_NUMBER = '923028770999';
+  window.KS.WA_NUMBER = '923083552505';  // Official WhatsApp: 0308-3552505
   window.KS.waLink = function (message) {
     return `https://wa.me/${window.KS.WA_NUMBER}?text=${encodeURIComponent(message)}`;
   };
@@ -114,7 +113,21 @@
     window.open(window.KS.waLink(message), '_blank', 'noopener');
   };
 
-  /* ---------- Init on DOM ready ---------- */
+  /* ---------- Global [data-wa] handler (ONLY HERE) ---------- */
+  function initWhatsAppLinks() {
+    document.addEventListener('click', function (e) {
+      const wa = e.target.closest('[data-wa]');
+      if (!wa) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const message = wa.getAttribute('data-wa') || 'Assalam-o-Alaikum! I need help from Khalid and Sons.';
+      // Build direct wa.me link and open it
+      const url = `https://wa.me/${window.KS.WA_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+
+  /* ---------- Init ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     buildAnnouncements();
     initNav();
@@ -123,5 +136,6 @@
     initReveal();
     initToTop();
     initYear();
+    initWhatsAppLinks();
   });
 })();
