@@ -1,5 +1,5 @@
 /* =========================================================
-   Khalid and Sons — Global JavaScript (Bulletproof)
+   Khalid and Sons — Global JavaScript
    WhatsApp Number: 0308-3552505
    ========================================================= */
 (function () {
@@ -27,36 +27,20 @@
     const links = document.getElementById('navLinks');
     if (!toggle || !links) return;
 
-    function closeMenu() {
-      links.classList.remove('open');
-      toggle.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }
-
     toggle.addEventListener('click', (e) => {
       e.preventDefault();
-      e.stopPropagation();
       const open = links.classList.toggle('open');
       toggle.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', open);
-      document.body.style.overflow = open ? 'hidden' : '';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
-    // Close menu when any link inside is clicked
+    // Close menu when clicking any link inside it
     links.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => {
-        // Don't prevent default — allow navigation
-        setTimeout(closeMenu, 100);
+        links.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
       });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!links.classList.contains('open')) return;
-      if (!links.contains(e.target) && !toggle.contains(e.target)) {
-        closeMenu();
-      }
     });
   }
 
@@ -121,7 +105,7 @@
 
   /* ---------- WhatsApp helper ---------- */
   window.KS = window.KS || {};
-  window.KS.WA_NUMBER = '923083552505';  // Official WhatsApp: 0308-3552505
+  window.KS.WA_NUMBER = '923083552505';  // 0308-3552505
   window.KS.waLink = function (message) {
     return `https://wa.me/${window.KS.WA_NUMBER}?text=${encodeURIComponent(message)}`;
   };
@@ -137,8 +121,7 @@
       e.preventDefault();
       e.stopPropagation();
       const message = wa.getAttribute('data-wa') || 'Assalam-o-Alaikum! I need help from Khalid and Sons.';
-      const url = `https://wa.me/${window.KS.WA_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener');
+      window.open(window.KS.waLink(message), '_blank', 'noopener');
     });
   }
 
